@@ -1,0 +1,14 @@
+{
+  "name": "sentinela-contratos-api",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "description": "CLI declarativa de testes de contrato de API, cabeçalhos de segurança e orçamento de latência (p95) com captura encadeada e relatórios JUnit/Markdown para CI.",
+  "bin": {
+    "sentinela-contratos-api": "./src/cli.ts"
+  },
+  "scripts": {
+    "start": "node src/cli.ts --suite exemplos/sample-suite.json",
+    "test": "node --test testes/*.test.ts"
+  }
+}
