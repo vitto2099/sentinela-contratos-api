@@ -1,0 +1,57 @@
+{
+  "suiteName": "Sample REST Service Contract Suite",
+  "baseUrl": "http://127.0.0.1:3001",
+  "variables": {
+    "tenantId": "demo-tenant"
+  },
+  "tests": [
+    {
+      "name": "Health probe responds under 150ms",
+      "method": "GET",
+      "path": "/health",
+      "expect": {
+        "status": 200,
+        "maxLatencyMs": 150,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "json": [
+          { "path": "status", "equals": "ok" }
+        ]
+      }
+    },
+    {
+      "name": "Issue auth token and capture accessToken",
+      "method": "POST",
+      "path": "/v1/auth/token",
+      "body": {
+        "sub": "qa-runner",
+        "tenantId": "{{tenantId}}"
+      },
+      "expect": {
+        "status": 200,
+        "json": [
+          { "path": "accessToken", "type": "string", "exists": true },
+          { "path": "tokenType", "equals": "Bearer" }
+        ]
+      },
+      "capture": {
+        "token": "accessToken"
+      }
+    },
+    {
+      "name": "Authenticated accounts listing returns array",
+      "method": "GET",
+      "path": "/v1/accounts",
+      "headers": {
+        "Authorization": "Bearer {{token}}"
+      },
+      "expect": {
+        "status": 200,
+        "json": [
+          { "path": "data", "type": "array" }
+        ]
+      }
+    }
+  ]
+}
